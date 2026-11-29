@@ -148,6 +148,10 @@ Because `settings.json` is a template, `dotdrop update` refuses to touch it
 ("uses template, update manually"). Edit the tracked copy in the repo instead, then
 `dotdrop install -p <profile> ~/.pi/agent/settings.json`.
 
+`lastChangelogVersion` and `extensionChangelogVersions` are not tracked. Pi rewrites
+them locally. Install copies them back from the live file so they are not wiped and
+do not show up in `compare`.
+
 ## Backups
 
 `install` saves the file it's about to replace as `<file>.dotdropbak` alongside it.
