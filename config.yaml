@@ -59,6 +59,9 @@ dotfiles:
   f_subscription_usage_json:
     src: pi/agent/subscription-usage.json
     dst: ~/.pi/agent/subscription-usage.json
+  d_herdr_app_mod_files_split:
+    src: config/herdr-app/mods/files-split
+    dst: ~/.config/herdr-app/mods/files-split
 profiles:
   macbook:
     variables:
@@ -81,6 +84,7 @@ profiles:
     - f_zprofile
     - f_web_search_json
     - f_subscription_usage_json
+    - d_herdr_app_mod_files_split
   linux:
     variables:
       ghostty_theme: noctalia
@@ -99,3 +103,4 @@ profiles:
     - f_fish_config
     - f_web_search_json
     - f_subscription_usage_json
+    - d_herdr_app_mod_files_split
