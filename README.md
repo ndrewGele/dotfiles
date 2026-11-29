@@ -129,6 +129,23 @@ and the five `pi/agent/*` entries.
 `config.yaml` is the source of truth — run `dotdrop files -p <profile>` if this table
 looks out of date.
 
+## Herdr first-run setup
+
+The split layout and custom `files-split`/`tabs-split` mods are tracked, but
+`~/.config/herdr-app/shared.json` is intentionally machine-local. On a new machine:
+
+1. Install the Dotdrop profile and start Herdr.
+2. In Herdr's welcome flow, enable both **Files** and **Changes** when asked which
+   panels to show. The toggles are independent, so both can be enabled even though
+   the default layout displays only one at a time; the split layout displays both.
+   This sets `"workspace.panels": ["files", "changes"]`.
+
+If both panels are skipped, Herdr saves an empty array and `tabs-split` hides the
+combined **Files & Changes** button, even though the split layout may still show the
+panels. To recover, close Herdr, change only that existing property in `shared.json`
+to `["files", "changes"]`, and start Herdr again. Do not copy the whole file from
+another machine; it also contains machine-specific spaces, colors, and runtime state.
+
 ## Templated files
 
 `pi/agent/settings.json` is a template, so the same tracked file renders differently
