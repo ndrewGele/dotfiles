@@ -1,5 +1,7 @@
 {
-  "defaultThinkingLevel": "medium",
+  "defaultProvider": "opencode-go",
+  "defaultModel": "deepseek-v4.1-flash",
+  "defaultThinkingLevel": "low",
   "packages": [
     "npm:pi-guard",
     "npm:pi-hermes-memory",
