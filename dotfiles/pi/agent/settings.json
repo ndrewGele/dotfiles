@@ -55,10 +55,17 @@
     },
     "rules": {
       "edit": {
-        "*": "ask"
+        "*": "ask",
+        "[!$]*": "allow",
+        "[!$]*/**": "allow",
+        "{**/.git,**/.git/**}": "ask"
       },
       "write": {
-        "*": "ask"
+        "*": "ask",
+        "[!$]*": "allow",
+        "[!$]*/**": "allow",
+        "{**/.git,**/.git/**}": "ask",
+        "/dev/null": "allow"
       },
       "read": {
         "*": "allow",
@@ -85,7 +92,30 @@
         "sops exec-env": "deny",
         "sops exec-file": "deny",
         "sops edit": "deny",
-        "git rev-parse": "allow"
+        "git rev-parse": "allow",
+
+        "base64": "allow",
+        "comm": "allow",
+        "df": "allow",
+        "diff": "allow",
+        "du": "allow",
+        "free": "allow",
+        "json_pp": "allow",
+        "nproc": "allow",
+        "od": "allow",
+        "paste": "allow",
+        "ps": "allow",
+        "type": "allow",
+
+        "rg --pre*": "ask",
+        "sed": "ask",
+        "sort -*o*": "ask",
+        "shuf -*o*": "ask",
+        "yq -i*": "ask",
+        "yq --inplace*": "ask",
+        "find -delete": "ask",
+        "find -fprint*": "ask",
+        "find -fls*": "ask"
       }
     }
   },
