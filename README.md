@@ -102,7 +102,7 @@ git commit -am "web-search: bump provider"
 
 # Linux box: pick up the same change
 git pull
-dotdrop install -p linux ~/.pi/agent/web-search.json    # repo → live
+dotdrop install -p linux f_web_search_json               # repo → live
 ```
 
 Shared files can still render per machine — `{{@@ ghostty_theme @@}}` resolves from
@@ -113,18 +113,19 @@ Edit the tracked copy under `dotfiles/pi/agent/` and install instead:
 
 ```bash
 $EDITOR dotfiles/pi/agent/settings.json
-dotdrop install -p linux ~/.pi/agent/settings.json
+dotdrop install -p linux f_settings_json
 ```
 
 ## Profiles
 
 | Profile | Shell | Exclusive files | Dotfiles |
 |---------|-------|-----------------|----------|
-| macbook | zsh | `zshrc`, `p10k.zsh`, `zprofile`, `condarc` | 11 |
-| linux | fish | `config/fish/config.fish` | 8 |
+| macbook | zsh | `zshrc`, `p10k.zsh`, `zprofile`, `condarc` | 18 |
+| linux | fish | `config/fish/config.fish` | 15 |
 
-Seven dotfiles are shared by both profiles: `gitconfig`, `config/ghostty/config`,
-and the five `pi/agent/*` entries.
+Fourteen dotfiles are shared by both profiles: `gitconfig`,
+`config/ghostty/config`, the `config/herdr-app/*` entries, and the
+`pi/agent/*` entries.
 
 `config.yaml` is the source of truth — run `dotdrop files -p <profile>` if this table
 looks out of date.
@@ -163,7 +164,7 @@ it changes with the wallpaper and would churn the repo.
 
 Because `settings.json` is a template, `dotdrop update` refuses to touch it
 ("uses template, update manually"). Edit the tracked copy in the repo instead, then
-`dotdrop install -p <profile> ~/.pi/agent/settings.json`.
+`dotdrop install -p <profile> f_settings_json`.
 
 `lastChangelogVersion` and `extensionChangelogVersions` are not tracked. Pi rewrites
 them locally. Install copies them back from the live file so they are not wiped and
