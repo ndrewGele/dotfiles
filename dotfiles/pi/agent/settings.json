@@ -93,6 +93,7 @@
         "sops exec-file": "deny",
         "sops edit": "deny",
         "git rev-parse": "allow",
+        "kanban-md show": "allow",
 
         "base64": "allow",
         "comm": "allow",

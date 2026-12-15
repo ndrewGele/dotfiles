@@ -80,7 +80,9 @@ def inject_live(text, live):
 
     last = member_span(live, KEYS[1])
     if last:
-        snippet = live[last[0]:last[1]].rstrip("\n")
+        snippet = live[last[0]:last[1]].rstrip("\n").rstrip()
+        if snippet.endswith(","):
+            snippet = snippet.rstrip(",").rstrip()
         close = text.rfind("}")
         if close < 0:
             return text
