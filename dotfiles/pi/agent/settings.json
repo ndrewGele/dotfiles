@@ -93,6 +93,7 @@
         "sops exec-file": "deny",
         "sops edit": "deny",
         "git rev-parse": "allow",
+        "uv run pytest": "allow",
         "kanban-md show": "allow",
 
         "base64": "allow",
@@ -117,7 +118,8 @@
         "find -delete": "ask",
         "find -fprint*": "ask",
         "find -fls*": "ask"
-      }
+      },
+      "watchdog_diff": "allow"
     }
   },
   "hideThinkingBlock": false
